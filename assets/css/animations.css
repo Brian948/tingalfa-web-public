@@ -1,0 +1,86 @@
+/* =========================================================================
+   TINGALFA · animations.css
+   Entradas, deriva de fotos y red de seguridad de movimiento.
+   Regla: por defecto TODO es visible. Solo se oculta si <html class="has-js">.
+   ========================================================================= */
+
+/* ---------- Reveal al entrar en viewport ---------- */
+html.has-js [data-reveal]{
+  opacity:0;
+  transform:translate3d(0,14px,0);
+  transition:opacity .42s var(--ease-out), transform .42s var(--ease-out);
+  transition-delay:calc(var(--d,0) * 60ms);
+}
+html.has-js [data-reveal].is-in{
+  opacity:1;
+  transform:none;
+}
+
+/* Si el navegador no soporta observers o el JS falla, esto lo destapa */
+html.no-motion [data-reveal],
+html.no-js [data-reveal]{
+  opacity:1 !important;
+  transform:none !important;
+}
+
+/* ---------- Entrada escalonada del hero ---------- */
+html.has-js [data-hero]{
+  animation:hero-in .5s var(--ease-out) both;
+  animation-delay:calc(var(--h,0) * 70ms);
+}
+@keyframes hero-in{
+  from{ opacity:0; transform:translate3d(0,14px,0); }
+  to{ opacity:1; transform:none; }
+}
+
+/* ---------- Deriva sutil de la banda de fotos ---------- */
+html.has-js .photo-band img{
+  animation:drift 26s linear infinite alternate;
+}
+@keyframes drift{
+  from{ transform:scale(1.01) translate3d(0,0,0); }
+  to{ transform:scale(1.045) translate3d(0,-1.4%,0); }
+}
+
+/* ---------- Barra de progreso del escenario ---------- */
+.stage-progress i{ will-change:transform; }
+
+/* ---------- Hover solo con puntero fino ---------- */
+@media (hover:hover) and (pointer:fine){
+  .unit-main:hover img{ transform:scale(1.035); opacity:.9; }
+  .hero-collage figure:hover img{ transform:scale(1.04); }
+  .photo-band figure:hover img{ animation-play-state:paused; transform:scale(1.04); }
+  .marquee:hover .mq-track{ animation-play-state:paused; }
+  .unit-row:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .unit-row:hover .unit-arrow{ background:var(--accent); border-color:var(--accent); color:#090C10; }
+  .families li:hover{ transform:translateX(4px); color:var(--accent-text-on-light); }
+  .typo:hover{ border-color:var(--accent); transform:translateY(-2px); }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  html.has-js [data-reveal],
+  html.has-js [data-hero]{
+    opacity:1 !important;
+    transform:none !important;
+    animation:none !important;
+    transition:none !important;
+  }
+  .photo-band img,
+  .mq-track{
+    animation:none !important;
+  }
+  .mq-track{ flex-wrap:wrap; width:auto; justify-content:flex-start; row-gap:8px; }
+  /* El track duplicado solo existe para el loop animado */
+  .mq-track span:nth-child(n+14){ display:none; }
+  .marquee::before,
+  .marquee::after{ display:none; }
+  .marquee{ padding-block:14px; }
+  #piece,#heat,.work,.step,.tab-ind,.stage-progress i{
+    transition-duration:.01ms !important;
+  }
+  .panel{ animation:none !important; }
+  /* El recorrido sigue cambiando de etapa: solo se quita el movimiento suave */
+  [data-reveal]{ transition:none !important; }
+}
