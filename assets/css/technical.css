@@ -1,0 +1,248 @@
+/* =========================================================================
+   TINGALFA · technical.css  (v2)
+   Comparativa inmersión vs centrifugado · razones (bento) · condiciones del
+   material (mini-esquemas SVG). Estilo technical-schematic.
+   ========================================================================= */
+
+.scheme{
+  margin:0;
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:12px;
+}
+.scheme svg{
+  width:100%;
+  height:auto;
+  display:block;
+  color:var(--raw-steel-500);
+}
+.scheme .st{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.4;
+  vector-effect:non-scaling-stroke;
+}
+.scheme .st-accent{ stroke:var(--accent); }
+.scheme .st-fill{ fill:rgba(80,93,109,.1); stroke:currentColor; stroke-width:1.2; }
+.scheme .st-dash{ stroke-dasharray:4 4; }
+.scheme .lbl{
+  font-family:var(--font-mono);
+  font-size:8px;
+  letter-spacing:.06em;
+  fill:var(--fg-muted-on-light);
+}
+.scheme figcaption{
+  margin-top:8px;
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--fg-muted-on-light);
+}
+
+/* ---------- Comparativa ---------- */
+.compare{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin-top:clamp(20px,2.6vw,30px);
+}
+@media (min-width:860px){
+  .compare{ grid-template-columns:1fr 1fr; }
+}
+.compare article{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:clamp(16px,2vw,24px);
+}
+.compare article > header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid var(--border-light);
+  padding-bottom:10px;
+}
+.compare h3{ font-size:clamp(1.1rem,1.6vw,1.3rem); }
+.compare .ref{
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent-text-on-light);
+  white-space:nowrap;
+}
+.compare ul{
+  display:grid;
+  gap:8px;
+  font-size:.9rem;
+  color:var(--fg-muted-on-light);
+}
+.compare li{
+  position:relative;
+  padding-left:16px;
+}
+.compare li::before{
+  content:"";
+  position:absolute;
+  left:0; top:.6em;
+  width:7px; height:1px;
+  background:var(--accent);
+}
+.compare .scheme{ margin-top:auto; }
+
+/* ---------- Razones (bento desigual) ---------- */
+.bento{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  margin-top:clamp(20px,2.6vw,30px);
+}
+@media (min-width:760px){
+  .bento{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .bento .b-wide{ grid-column:span 2; }
+  .bento .b-tall{ grid-row:span 2; }
+}
+.bento article{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:16px;
+  transition:border-color .18s var(--ease-out), transform .18s var(--ease-out);
+}
+.bento .b-wide{ background:var(--bg-mist); }
+.bento .b-tall{ justify-content:space-between; }
+.bento .n{
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent-text-on-light);
+}
+.bento h3{ font-size:1.05rem; margin-top:2px; }
+.bento p{ font-size:.85rem; color:var(--fg-muted-on-light); }
+.bento .scheme{ margin-top:auto; border:0; padding:0; background:transparent; }
+.bento .scheme svg{ height:auto; }
+
+/* Mini tabla de ambientes (referencia de industria) */
+.env-table{
+  width:100%;
+  border-collapse:collapse;
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.02em;
+  color:var(--fg-muted-on-light);
+  margin-top:6px;
+}
+.env-table th,.env-table td{
+  text-align:left;
+  padding:5px 6px;
+  border-bottom:1px solid var(--border-light);
+}
+.env-table th{
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:500;
+  color:var(--raw-steel-700);
+}
+.env-table td:last-child{ white-space:nowrap; color:var(--raw-steel-700); }
+.env-note{
+  font-family:var(--font-mono);
+  font-size:.52rem;
+  letter-spacing:.04em;
+  color:var(--fg-muted-on-light);
+  margin-top:6px;
+}
+
+/* ---------- Condiciones del material ---------- */
+.conds{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  margin-top:clamp(20px,2.6vw,30px);
+}
+@media (min-width:700px){
+  .conds{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1100px){
+  .conds{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+.cond{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:14px;
+}
+.cond figure{ margin:0; }
+.cond svg{
+  width:100%;
+  height:92px;
+  display:block;
+  color:var(--raw-steel-500);
+}
+.cond .st{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.4;
+  vector-effect:non-scaling-stroke;
+}
+.cond .st-accent{ stroke:var(--accent); }
+.cond .st-fill{ fill:rgba(80,93,109,.08); stroke:currentColor; stroke-width:1.2; }
+.cond .lbl{
+  font-family:var(--font-mono);
+  font-size:7.5px;
+  letter-spacing:.05em;
+  fill:var(--fg-muted-on-light);
+}
+.cond h3{ font-size:1rem; }
+.cond p{ font-size:.82rem; color:var(--fg-muted-on-light); }
+.cond .ok,
+.cond .bad{
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.cond .ok{ color:var(--raw-ok); }
+.cond .bad{ color:var(--raw-err); }
+
+/* ---------- Mini secuencia en Home ---------- */
+.mini-strip{
+  display:flex;
+  gap:0;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  border-top:1px solid var(--border-dark);
+  border-bottom:1px solid var(--border-dark);
+  margin-top:22px;
+  -webkit-overflow-scrolling:touch;
+}
+.mini-strip a{
+  flex:1 0 auto;
+  min-width:148px;
+  scroll-snap-align:start;
+  padding:12px 14px 12px 0;
+  border-right:1px solid var(--border-dark);
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-300);
+  display:flex;
+  gap:8px;
+  transition:color .16s var(--ease-out);
+}
+.mini-strip a span{ color:var(--accent-bright); }
+.mini-strip a:hover{ color:#fff; }
+@media (min-width:900px){
+  .mini-strip{ flex-wrap:wrap; overflow:visible; }
+  .mini-strip a{ min-width:0; }
+}
