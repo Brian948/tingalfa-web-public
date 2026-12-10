@@ -1,0 +1,385 @@
+/* =========================================================================
+   TINGALFA · simulador3d.css
+   Simulador 3D de planta (dos visores WebGL: línea 01 de perfiles y línea 02
+   de centrifugado en cesta). Se integra al sistema visual existente: paneles
+   oscuros, tipografía mono para telemetría, acento de zinc fundido.
+   ========================================================================= */
+
+.sim-3d{
+  --sim-accent:#FF8A2B;
+  --sim-accent-dim:rgba(255,138,43,.14);
+  --sim-accent-line:rgba(255,138,43,.42);
+  --sim-ok:#7BD3A4;
+  border:1px solid var(--border-dark);
+  background:linear-gradient(180deg, rgba(27,35,45,.86), rgba(9,12,16,.98));
+  margin-top:clamp(18px,2.6vw,26px);
+}
+.sim-3d + .sim-3d{ margin-top:clamp(14px,2vw,20px); }
+.sim-3d--centrifuga{
+  --sim-accent:#B4C0CD;
+  --sim-accent-dim:rgba(180,192,205,.13);
+  --sim-accent-line:rgba(180,192,205,.4);
+}
+
+/* ---------- Encabezado del visor ---------- */
+.sim-3d__head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--border-dark);
+  background:rgba(9,12,16,.55);
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.sim-3d__tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#F8FAFC;
+  letter-spacing:.1em;
+}
+.sim-3d__tag b{
+  background:var(--sim-accent);
+  color:#090C10;
+  font-weight:600;
+  padding:2px 7px;
+  letter-spacing:.08em;
+}
+.sim-3d__meta{ color:var(--sim-accent); }
+
+/* ---------- Barra de controles ---------- */
+.sim-3d__toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px;
+  border-bottom:1px solid var(--border-dark);
+  background:rgba(9,12,16,.4);
+}
+.sim-group{ display:flex; flex-wrap:wrap; gap:6px; }
+
+.sim-btn{
+  min-height:36px;
+  padding:7px 12px;
+  border:1px solid var(--border-dark);
+  background:rgba(215,223,232,.05);
+  color:var(--raw-spangle-200);
+  font-family:var(--font-mono);
+  font-size:.62rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .18s var(--ease-out), border-color .18s var(--ease-out), color .18s var(--ease-out);
+}
+.sim-btn:hover{ background:rgba(215,223,232,.12); }
+.sim-btn--primary{
+  background:var(--sim-accent);
+  border-color:var(--sim-accent);
+  color:#090C10;
+  font-weight:600;
+}
+.sim-btn--primary:hover{ filter:brightness(1.08); background:var(--sim-accent); }
+.sim-cam.is-on{
+  background:var(--sim-accent-dim);
+  border-color:var(--sim-accent-line);
+  color:var(--sim-accent);
+}
+
+/* ---------- Lienzo 3D ---------- */
+.sim-stage{
+  position:relative;
+  background:#070b10;
+  overflow:hidden;
+  isolation:isolate;
+}
+.sim-stage canvas{
+  display:block;
+  width:100%;
+  height:clamp(300px,34vw,470px);
+  touch-action:none;
+  cursor:grab;
+}
+.sim-stage canvas:active{ cursor:grabbing; }
+@media (max-width:640px){
+  .sim-stage canvas{ height:320px; }
+}
+
+/* Telemetría de la estación: franja arriba del lienzo (no tapa la escena) */
+.sim-hud{
+  position:relative;
+  z-index:2;
+  margin:0;
+  padding:9px 12px 10px;
+  background:linear-gradient(180deg, rgba(15,21,28,.96), rgba(9,12,16,.9));
+  border-bottom:1px solid rgba(215,223,232,.12);
+  border-left:2px solid var(--sim-accent);
+}
+@media (min-width:720px){
+  .sim-hud{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"top top" "title stats" "text stats";
+    align-items:start;
+    column-gap:16px;
+  }
+  .sim-hud__top{ grid-area:top; }
+  .sim-hud h3{ grid-area:title; }
+  .sim-hud__text{ grid-area:text; }
+  .sim-hud dl{ grid-area:stats; margin:0; padding:0; border:0; }
+}
+.sim-hud__top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.sim-hud__live{
+  color:var(--sim-accent);
+  border:1px solid var(--sim-accent-line);
+  padding:1px 6px;
+  white-space:nowrap;
+}
+.sim-hud h3{
+  margin:5px 0 0;
+  font-family:var(--font-display);
+  font-size:clamp(.95rem,1.5vw,1.12rem);
+  line-height:1.1;
+  letter-spacing:.01em;
+  color:#F8FAFC;
+}
+.sim-hud__text{
+  margin:3px 0 0;
+  font-size:.72rem;
+  line-height:1.45;
+  color:var(--raw-spangle-300);
+  max-width:70ch;
+}
+.sim-hud dl{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  margin:7px 0 0;
+  padding-top:6px;
+  border-top:1px solid rgba(215,223,232,.12);
+  font-family:var(--font-mono);
+}
+.sim-hud dl > div{ min-width:0; }
+.sim-hud dt{
+  font-size:.5rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.sim-hud dd{
+  margin:2px 0 0;
+  font-size:.62rem;
+  color:#F8FAFC;
+  white-space:nowrap;
+}
+#hud-temp,#hud2-temp{ color:var(--sim-accent); }
+#hud-norm,#hud2-norm{ color:var(--raw-spangle-300); }
+
+.sim-hint{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  z-index:2;
+  margin:0;
+  padding:5px 9px;
+  pointer-events:none;
+  background:rgba(9,12,16,.75);
+  border:1px solid rgba(215,223,232,.12);
+  font-family:var(--font-mono);
+  font-size:.52rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+@media (max-width:700px){
+  .sim-hint{ display:none; }
+}
+
+/* ---------- Línea de tiempo de estaciones ---------- */
+.sim-timeline{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:rgba(9,12,16,.7);
+}
+@media (min-width:780px){
+  .sim-timeline{ grid-template-columns:repeat(8,minmax(0,1fr)); }
+}
+.sim-step{
+  display:grid;
+  gap:2px;
+  align-content:start;
+  text-align:left;
+  min-height:50px;
+  padding:8px 9px;
+  border:0;
+  border-right:1px solid rgba(215,223,232,.1);
+  border-bottom:1px solid rgba(215,223,232,.1);
+  border-top:2px solid transparent;
+  background:transparent;
+  cursor:pointer;
+  transition:background .18s var(--ease-out), border-color .18s var(--ease-out);
+}
+.sim-step:hover{ background:rgba(215,223,232,.07); }
+.sim-step__idx{
+  font-family:var(--font-mono);
+  font-size:.5rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.sim-step__idx--hot{ color:var(--accent-bright); }
+.sim-step__name{
+  font-size:.66rem;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--raw-spangle-200);
+}
+.sim-step.is-on{
+  border-top-color:var(--sim-accent);
+  background:var(--sim-accent-dim);
+}
+.sim-step.is-on .sim-step__name{ color:#F8FAFC; }
+.sim-step.is-on .sim-step__idx{ color:var(--sim-accent); }
+
+/* ---------- Detalle técnico ---------- */
+.sim-detail{
+  display:grid;
+  gap:12px;
+  padding:12px;
+  border-top:1px solid var(--border-dark);
+  background:rgba(9,12,16,.45);
+}
+@media (min-width:820px){
+  .sim-detail{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:start; }
+}
+.sim-detail__label{
+  margin:0 0 3px;
+  font-family:var(--font-mono);
+  font-size:.52rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--sim-accent);
+}
+.sim-detail__text{
+  margin:0;
+  font-size:.78rem;
+  line-height:1.55;
+  color:var(--raw-spangle-300);
+}
+.sim-detail__box{
+  display:grid;
+  gap:8px;
+  margin:0;
+  padding:10px 12px;
+  border:1px solid rgba(215,223,232,.12);
+  background:rgba(215,223,232,.03);
+}
+.sim-detail__box dt{
+  font-family:var(--font-mono);
+  font-size:.5rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.sim-detail__box dd{
+  margin:2px 0 0;
+  font-family:var(--font-mono);
+  font-size:.64rem;
+  line-height:1.4;
+  color:var(--accent-bright);
+}
+#detail-surface,#detail2-surface{ color:var(--sim-ok); }
+
+/* Aviso para navegadores sin WebGL o sin JS */
+.sim-fallback{
+  margin:12px 0 0;
+  font-family:var(--font-mono);
+  font-size:.58rem;
+  letter-spacing:.05em;
+  color:var(--raw-spangle-400);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sim-btn,.sim-step{ transition:none; }
+}
+
+/* =========================================================================
+   PASO A PASO CON 3D (bloque dentro de #recorrido)
+   El visor 3D reemplaza al esquema plano; el SVG queda solo como reserva si
+   el navegador no habilita WebGL.
+   ========================================================================= */
+
+@media (min-width:980px){
+  #recorrido .process-v2{ grid-template-columns:minmax(0,2fr) minmax(300px,.85fr); gap:clamp(18px,2.2vw,28px); }
+}
+#recorrido .sc-panel--3d{ padding:0; border:0; background:none; }
+#recorrido .sc-panel--3d > .sc-head{ padding:0 2px 8px; }
+
+/* Vistas por línea: sin JS o sin WebGL solo aparece el esquema de reserva */
+.sc-live-3d{ display:none; }
+#sc-panel-3d[data-webgl="on"][data-mode="estructural"] .sc-live-3d[data-line="estructural"],
+#sc-panel-3d[data-webgl="on"][data-mode="roscada"] .sc-live-3d[data-line="roscada"]{ display:block; }
+#sc-panel-3d[data-webgl="on"] .sc-fallback{ display:none; }
+
+.sc-fallback__note{
+  margin:10px 0 0;
+  font-size:.82rem;
+  line-height:1.5;
+  color:var(--raw-spangle-300);
+  max-width:64ch;
+}
+
+/* Barra de controles del visor */
+.sim-toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 8px;
+}
+.sim-toolbar .sim-btn{ font-size:.62rem; }
+
+/* Un solo lienzo visible a la vez, sin huecos al cambiar de línea */
+.sc-live-3d .sim-stage{ border:1px solid rgba(215,223,232,.12); }
+.sc-live-3d .sim-timeline{ margin-top:8px; }
+.sc-live-3d .sim-detail{ margin-top:8px; }
+
+/* En la línea de bulonería los avisos de batería/centrifugado del HTML no aplican */
+#recorrido .steps-v2[data-line="roscada"] .stage-btn .tag{ display:none; }
+/* Etapa activa en la lista del paso a paso (la controla el visor 3D) */
+#recorrido .stage-btn.is-active::before{ background:var(--accent); }
+#recorrido .stage-btn.is-active .t{ color:#fff; }
+#recorrido .stage-btn.is-active .num{ color:var(--accent-bright); }
+
+/* Lectura para lectores de pantalla y refuerzo visual de la etapa */
+.sc-live{
+  margin:8px 0 0;
+  font-family:var(--font-mono);
+  font-size:.58rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+@media (max-width:560px){
+  .sim-toolbar .sim-btn{ font-size:.56rem; padding:6px 8px; letter-spacing:.06em; }
+  .sim-toolbar{ gap:6px; }
+  .sc-live-3d .sim-hud{ padding:8px 10px 9px; }
+}
