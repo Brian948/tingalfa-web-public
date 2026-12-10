@@ -1,0 +1,288 @@
+/* =========================================================================
+   TINGALFA · contact.css
+   Página de contacto: hero editorial con foto, formulario en tarjeta con
+   secciones numeradas, canales, ficha de planta, mapa y pasos.
+   ========================================================================= */
+
+/* ---------- Hero ---------- */
+.contact-hero{
+  position:relative;
+  overflow:hidden;
+  background:var(--bg-dark);
+  background-image:var(--spangle-dark);
+  background-size:200px 200px;
+  color:var(--fg-on-dark);
+  padding-block:clamp(22px,3vw,38px) clamp(26px,3.4vw,44px);
+  border-bottom:1px solid var(--border-dark);
+}
+.contact-hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(22px,3.4vw,44px);
+  align-items:center;
+}
+@media (min-width:960px){
+  .contact-hero-grid{ grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); }
+}
+.contact-hero h1{
+  margin-top:12px;
+  font-size:clamp(2.3rem,4.8vw,4rem);
+  letter-spacing:-.015em;
+}
+.contact-hero .lead{ max-width:50ch; }
+
+.hero-channels{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  margin-top:clamp(18px,2.4vw,26px);
+}
+@media (min-width:640px){
+  .hero-channels{ grid-template-columns:minmax(0,.92fr) minmax(0,1.03fr) minmax(0,1.33fr); }
+}
+/* Con el hero en 2 columnas y pantalla mediana no entra el correo en 3 columnas:
+   WhatsApp y Llamar van arriba y Correo ocupa toda la segunda fila, en una línea. */
+@media (min-width:960px) and (max-width:1279px){
+  .hero-channels{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero-channels a:last-child{ grid-column:1/-1; }
+}
+.hero-channels a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  min-height:56px;
+  padding:10px 12px;
+  border:1px solid var(--border-dark);
+  background:rgba(27,35,45,.55);
+  color:var(--fg-on-dark);
+  transition:border-color .16s var(--ease-out), background-color .16s var(--ease-out);
+}
+.hero-channels a:hover{ border-color:var(--accent); background:rgba(232,93,4,.12); }
+.hero-channels .ico{ width:18px; height:18px; color:var(--accent-bright); flex:none; }
+.hero-channels b{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+  font-weight:400;
+}
+.hero-channels a > div{ min-width:0; }
+.hero-channels span{
+  display:block;
+  font-size:.88rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+
+.trust-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+  margin-top:18px;
+  font-family:var(--font-mono);
+  font-size:.58rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.trust-chips span{ display:inline-flex; align-items:center; gap:7px; }
+.trust-chips span::before{ content:""; width:5px; height:5px; background:var(--accent); }
+
+/* Foto con tarjeta superpuesta */
+.contact-plate{
+  position:relative;
+  margin:0;
+  border:1px solid var(--border-dark);
+  overflow:hidden;
+  background:#0D1218;
+}
+.contact-plate img{
+  display:block;
+  width:100%;
+  height:clamp(240px,30vw,420px);
+  object-fit:cover;
+  filter:saturate(.85);
+}
+.contact-plate figcaption{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  padding:10px 12px;
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:rgba(248,250,252,.92);
+  background:linear-gradient(transparent,rgba(6,8,11,.9));
+}
+.contact-badge{
+  position:absolute;
+  top:12px; left:12px;
+  padding:8px 10px;
+  background:rgba(9,12,16,.82);
+  border-left:2px solid var(--accent);
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#F8FAFC;
+  max-width:70%;
+}
+
+/* ---------- Formulario en tarjeta ---------- */
+.form-card{
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:clamp(18px,2.4vw,30px);
+}
+.form-card > header{
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border-light);
+  margin-bottom:18px;
+}
+.form-card h2{ font-size:clamp(1.6rem,2.6vw,2.1rem); }
+.form-card .lead{ margin-top:10px; font-size:.94rem; }
+
+.form-section{
+  border:0;
+  padding:0;
+  margin:0 0 18px;
+}
+.form-section legend{
+  display:block;
+  width:100%;
+  padding:0 0 10px;
+  font-family:var(--font-mono);
+  font-size:.58rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-muted-on-light);
+}
+.form-section legend b{
+  color:var(--accent-text-on-light);
+  font-weight:500;
+  margin-right:8px;
+}
+
+.form-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  padding-top:4px;
+}
+.form-actions .btn-primary{ min-width:180px; }
+.form-legal{
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.03em;
+  line-height:1.6;
+  color:var(--fg-muted-on-light);
+  margin-top:12px;
+}
+
+/* ---------- Columna de datos ---------- */
+.aside-stack{ display:grid; gap:10px; }
+.aside-card{
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:16px 18px;
+}
+.aside-card h3{
+  font-size:1rem;
+  padding-bottom:9px;
+  margin-bottom:4px;
+  border-bottom:1px solid var(--border-light);
+}
+.aside-row{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px solid var(--border-light);
+}
+.aside-row:last-child{ border-bottom:0; }
+.aside-row .ico{ width:16px; height:16px; color:var(--accent-text-on-light); margin-top:3px; }
+.aside-row b{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--fg-muted-on-light);
+  font-weight:400;
+  margin-bottom:2px;
+}
+.aside-row a,.aside-row p{ font-size:.88rem; line-height:1.5; }
+.aside-row a:hover{ color:var(--accent-text-on-light); }
+.aside-note{
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.04em;
+  color:var(--fg-muted-on-light);
+  padding-top:8px;
+}
+
+/* ---------- Pasos ---------- */
+.steps-3{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin-top:clamp(20px,2.6vw,30px);
+}
+@media (min-width:820px){
+  .steps-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+.steps-3 article{
+  border:1px solid var(--border-light);
+  border-top:2px solid var(--accent);
+  background:#fff;
+  padding:16px 18px;
+}
+.steps-3 .n{
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.1em;
+  color:var(--accent-text-on-light);
+}
+.steps-3 h3{ font-size:1.05rem; margin-top:6px; }
+.steps-3 p{ font-size:.86rem; color:var(--fg-muted-on-light); margin-top:6px; }
+
+/* ---------- Mini FAQ ---------- */
+.mini-faq{ display:grid; gap:6px; margin-top:18px; max-width:760px; }
+.mini-faq details{
+  border:1px solid var(--border-light);
+  background:#fff;
+  padding:0 14px;
+}
+.mini-faq summary{
+  list-style:none;
+  cursor:pointer;
+  position:relative;
+  padding:12px 26px 12px 0;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--fg-on-light);
+}
+.mini-faq summary::-webkit-details-marker{ display:none; }
+.mini-faq summary::after{
+  content:"+";
+  position:absolute;
+  right:0; top:50%;
+  transform:translateY(-50%);
+  font-family:var(--font-mono);
+  color:var(--accent-text-on-light);
+}
+.mini-faq details[open] summary::after{ content:"–"; }
+.mini-faq p{
+  margin:0 0 12px;
+  font-size:.86rem;
+  color:var(--fg-muted-on-light);
+}
+
+@media (max-width:639px){
+  .hero-channels a{ min-height:52px; }
+}
