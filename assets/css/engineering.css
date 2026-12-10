@@ -1,0 +1,351 @@
+/* =========================================================================
+   TINGALFA · engineering.css  (v2)
+   Hero editorial de plano técnico + lámina dimensionada + apartados técnicos
+   Solo transform / opacity / clip-path. Nada de layout animado.
+   ========================================================================= */
+
+/* ---------- Hero v2: puesta editorial-industrial ---------- */
+.hero-v2{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding-block:clamp(24px,3.2vw,40px) clamp(30px,4vw,50px);
+  background:var(--bg-dark);
+  color:var(--fg-on-dark);
+  background-image:
+    radial-gradient(120% 90% at 88% 8%, rgba(232,93,4,.16) 0%, rgba(232,93,4,0) 55%),
+    repeating-linear-gradient(0deg, transparent 0 63px, rgba(180,192,205,.07) 63px 64px),
+    repeating-linear-gradient(90deg, transparent 0 63px, rgba(180,192,205,.07) 63px 64px);
+}
+.hero-v2::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--spangle-dark);
+  background-size:200px 200px;
+  pointer-events:none;
+}
+
+/* Plano de la línea de galvanizado dibujándose */
+.bp-plan{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  z-index:-1;
+  width:100%;
+  height:auto;
+  max-height:62%;
+  color:#B4C0CD;
+  opacity:.10;
+  pointer-events:none;
+}
+.bp-plan path,
+.bp-plan line,
+.bp-plan rect,
+.bp-plan polyline{
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.2;
+  vector-effect:non-scaling-stroke;
+}
+.bp-plan .dash{
+  stroke-dasharray:1400;
+  stroke-dashoffset:1400;
+}
+html.has-js .bp-plan .dash{
+  animation:bp-draw 1.05s var(--ease-out) forwards;
+  animation-delay:calc(var(--i,0) * 90ms + .15s);
+}
+@keyframes bp-draw{ to{ stroke-dashoffset:0; } }
+
+/* Regla de cota vertical */
+.dim-rule{
+  position:absolute;
+  left:14px;
+  top:120px;
+  bottom:110px;
+  width:46px;
+  display:none;
+  border-left:1px solid rgba(180,192,205,.28);
+  pointer-events:none;
+}
+.dim-rule i{
+  position:absolute;
+  left:0;
+  width:9px;
+  height:1px;
+  background:rgba(180,192,205,.45);
+}
+.dim-rule b{
+  position:absolute;
+  left:14px;
+  transform:translateY(-50%);
+  font-family:var(--font-mono);
+  font-size:9px;
+  letter-spacing:.08em;
+  color:rgba(180,192,205,.55);
+  font-weight:400;
+}
+.dim-rule span{
+  position:absolute;
+  left:-6px;
+  top:50%;
+  transform:rotate(-90deg) translateX(-50%);
+  transform-origin:left center;
+  white-space:nowrap;
+  font-family:var(--font-mono);
+  font-size:9px;
+  letter-spacing:.16em;
+  color:rgba(180,192,205,.45);
+}
+@media (min-width:1200px){ .dim-rule{ display:block; } }
+
+.hero-v2 .container{ position:relative; z-index:1; }
+.hero-v2-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(26px,3.6vw,52px);
+  align-items:center;
+}
+@media (min-width:1080px){
+  .hero-v2-grid{ grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); }
+}
+/* Apilado: la lámina no se estira a todo el ancho ni se corta a la derecha */
+@media (max-width:1079px){
+  .plate{ width:min(100%,760px); min-width:0; }
+}
+@media (min-width:1080px){
+  .plate{ min-width:0; }
+}
+
+.hero-v2 .eyebrow-line{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.hero-v2 .eyebrow-line::before{
+  content:"";
+  width:26px; height:1px;
+  background:var(--accent);
+}
+
+.h1-v2{
+  margin-top:16px;
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(2.6rem,5.6vw,5rem);
+  line-height:.97;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+}
+.h1-v2 .ln{
+  display:block;
+  clip-path:inset(0 0 0 0);
+}
+html.has-js .h1-v2 .ln{
+  clip-path:inset(0 100% 0 0);
+  animation:line-wipe .48s var(--ease-out) forwards;
+  animation-delay:calc(var(--i,0) * 60ms + .12s);
+}
+@keyframes line-wipe{
+  from{ clip-path:inset(0 100% 0 0); opacity:.4; }
+  to{ clip-path:inset(0 0 0 0); opacity:1; }
+}
+.h1-v2 em{
+  font-style:normal;
+  color:var(--accent-bright);
+}
+
+.hero-v2 .lead{ margin-top:18px; max-width:44ch; }
+.hero-v2 .hero-actions{ margin-top:24px; }
+
+/* Info del hero: qué hay detrás del titular (reemplaza la fila de números).
+   Grilla 2×2 adentro de la columna de texto; fondo propio para que el plano
+   de fondo no cruce el texto. */
+.hero-info{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  margin-top:clamp(24px,3vw,38px);
+  border-top:1px solid var(--border-dark);
+  background:rgba(9,12,16,.88);
+}
+@media (min-width:560px){
+  .hero-info{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.hero-info > div{
+  padding:14px 16px 14px 0;
+  border-bottom:1px solid var(--border-dark);
+  min-width:0;
+}
+@media (min-width:560px){
+  .hero-info > div:nth-child(even){ padding-left:16px; border-left:1px solid var(--border-dark); }
+}
+.hero-info dt{
+  font-family:var(--font-mono);
+  font-size:.62rem;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent-bright);
+}
+.hero-info dd{
+  margin:7px 0 0;
+  font-size:.88rem;
+  line-height:1.5;
+  color:var(--raw-spangle-100, #E8EEF4);
+}
+
+/* ---------- Lámina dimensionada ---------- */
+.plate{
+  position:relative;
+  min-width:0;
+  border:1px solid var(--border-dark);
+  padding:10px;
+  background:rgba(9,12,16,.55);
+}
+.plate-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:8px;
+  margin-bottom:8px;
+  border-bottom:1px solid var(--border-dark);
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.plate-head b{ color:var(--accent-bright); font-weight:500; }
+.plate-main{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(215,223,232,.18);
+}
+.plate-main img{
+  width:100%;
+  height:clamp(210px,25vw,326px);
+  object-fit:cover;
+}
+.plate-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.plate-row figure{
+  margin:0;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(215,223,232,.18);
+}
+.plate-row img{
+  width:100%;
+  height:clamp(84px,9.5vw,118px);
+  object-fit:cover;
+}
+.plate figcaption{
+  position:absolute;
+  left:8px; bottom:6px;
+  max-width:calc(100% - 16px);
+  padding:3px 7px;
+  background:rgba(6,8,11,.68);
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(248,250,252,.95);
+}
+.plate .reg{
+  position:absolute;
+  width:10px; height:10px;
+  color:rgba(232,93,4,.75);
+  font-family:var(--font-mono);
+  font-size:11px;
+  line-height:10px;
+  text-align:center;
+  pointer-events:none;
+}
+.plate .reg-tl{ top:2px; left:3px; }
+.plate .reg-tr{ top:2px; right:3px; }
+.plate .reg-bl{ bottom:2px; left:3px; }
+.plate .reg-br{ bottom:2px; right:3px; }
+@media (max-width:600px){
+  .plate-row{ grid-template-columns:1fr; }
+  .plate-row figure:last-child{ display:none; }
+}
+
+/* ---------- Parallax GPU ---------- */
+[data-parallax]{ will-change:transform; }
+@media (prefers-reduced-motion:reduce){
+  [data-parallax]{ transform:none !important; }
+}
+
+/* ---------- Heroes de páginas internas ---------- */
+.hero-cover{
+  position:relative;
+  display:grid;
+  align-items:end;
+  min-height:clamp(400px,52vw,600px);
+  overflow:hidden;
+  background:#0D1218;
+  color:var(--fg-on-dark);
+}
+.hero-cover > img{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  width:100%; height:100%;
+  object-fit:cover;
+  filter:saturate(.86);
+}
+.hero-cover::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(to top, rgba(6,8,11,.95) 0%, rgba(6,8,11,.62) 42%, rgba(6,8,11,.2) 78%);
+}
+.hero-cover .container{
+  position:relative;
+  z-index:1;
+  padding-block:clamp(40px,6vw,72px) clamp(26px,3.4vw,40px);
+}
+.hero-cover h1{ margin-top:14px; max-width:20ch; }
+.hero-cover .lead{ max-width:52ch; }
+.hero-cover .crumbs{ margin-bottom:10px; }
+.hero-cover .kicker{ color:var(--fg-muted-on-dark); }
+.hero-cover .hero-actions{ margin-top:22px; }
+
+.hero-lite{
+  padding-block:clamp(28px,3.6vw,44px) clamp(20px,2.6vw,30px);
+  background:var(--bg-dark);
+  background-image:var(--spangle-dark);
+  background-size:200px 200px;
+  color:var(--fg-on-dark);
+}
+.hero-lite h1{ margin-top:12px; font-size:clamp(2.1rem,4vw,3.4rem); }
+.hero-lite .lead{ max-width:56ch; }
+
+/* Variante con cota técnica (galvanizado) */
+.hero-page .cota{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:18px;
+  padding:8px 12px;
+  border:1px solid var(--border-dark);
+  border-left:2px solid var(--accent);
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-300);
+}
+.hero-page .cota b{ color:var(--accent-bright); font-weight:500; }
