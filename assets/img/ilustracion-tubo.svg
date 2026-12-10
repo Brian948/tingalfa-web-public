@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Ilustración isométrica de un tubo de acero con orificio de venteo arriba y dos de drenaje abajo">
+  <defs>
+    <linearGradient id="faceFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3C4B5D"/><stop offset=".5" stop-color="#2A3540"/><stop offset="1" stop-color="#1B232D"/>
+    </linearGradient>
+    <linearGradient id="faceSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#222C37"/><stop offset="1" stop-color="#141A21"/>
+    </linearGradient>
+    <linearGradient id="faceTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5A6A7C"/><stop offset="1" stop-color="#39485A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FF8A2B" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FF8A2B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="#0D1218"/>
+  <g stroke="#0A0E13" stroke-opacity=".6" stroke-width="1.5">
+    <path d="M200 96 270 56 396 98 326 138Z" fill="url(#faceTop)"/>
+    <path d="M200 96 326 138v208L200 306Z" fill="url(#faceFront)"/>
+    <path d="M326 138 396 98v208l-70 40Z" fill="url(#faceSide)"/>
+  </g>
+
+  <!-- hueco interior visible por el orificio superior -->
+  <path d="M222 104 272 74 360 102 312 130Z" fill="#070A0E"/>
+
+  <!-- orificio de venteo (arriba) -->
+  <ellipse cx="263" cy="150" rx="15" ry="9" fill="#070A0E" stroke="#FF8A2B" stroke-width="2"/>
+  <circle cx="263" cy="150" r="26" fill="url(#glow)"/>
+
+  <!-- orificios de drenaje (abajo) -->
+  <ellipse cx="250" cy="268" rx="13" ry="8" fill="#070A0E" stroke="#FF8A2B" stroke-width="2"/>
+  <ellipse cx="288" cy="280" rx="13" ry="8" fill="#070A0E" stroke="#FF8A2B" stroke-width="2"/>
+  <circle cx="250" cy="268" r="24" fill="url(#glow)"/>
+  <circle cx="288" cy="280" r="24" fill="url(#glow)"/>
+
+  <!-- flujo: aire que sale, zinc que entra -->
+  <g fill="none" stroke="#FF8A2B" stroke-width="2" stroke-linecap="round">
+    <path d="M263 120v-34"/>
+    <path class="arw" d="m257 92 6-8 6 8"/>
+    <path d="M250 292v26"/>
+    <path class="arw" d="m244 312 6 8 6-8"/>
+    <path d="M288 304v20"/>
+    <path class="arw" d="m282 318 6 8 6-8"/>
+  </g>
+
+
+</svg>
