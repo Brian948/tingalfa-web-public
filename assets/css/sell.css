@@ -1,0 +1,198 @@
+/* =========================================================================
+   TINGALFA · sell.css  (v3)
+   Ilustraciones técnicas, banda "problema → solución" y tilt 3D de la lámina.
+   ========================================================================= */
+
+/* ---------- Ilustraciones en apartados técnicos ---------- */
+.compare .shot,
+.bento .shot{
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--border-light);
+  background:#0D1218;
+}
+.compare .shot img{
+  display:block;
+  width:100%;
+  height:clamp(150px,16vw,210px);
+  object-fit:cover;
+}
+.bento .shot img{
+  display:block;
+  width:100%;
+  height:104px;
+  object-fit:cover;
+}
+.bento .shot--tight img{ height:118px; }
+.compare .shot figcaption,
+.bento .shot figcaption{
+  position:absolute;
+  left:8px; right:8px; bottom:6px;
+  font-family:var(--font-mono);
+  font-size:.54rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:rgba(248,250,252,.92);
+  text-shadow:0 1px 3px rgba(0,0,0,.9);
+}
+.compare .scheme svg{ max-height:170px; }
+.cond figure img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+  border:1px solid var(--border-light);
+  background:var(--bg-light, #F4F6F8);
+}
+
+/* ---------- Banda problema → solución ---------- */
+.sell{
+  background:var(--bg-dark);
+  background-image:var(--spangle-dark);
+  background-size:200px 200px;
+  color:var(--fg-on-dark);
+  padding-block:var(--section-y);
+  border-top:1px solid var(--border-dark);
+}
+.sell .kicker{ color:var(--fg-muted-on-dark); }
+.sell h2{ color:var(--fg-on-dark); }
+.sell .lead{ color:var(--raw-spangle-300); }
+.sell-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  margin-top:clamp(22px,3vw,34px);
+}
+@media (min-width:900px){
+  .sell-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+.sell-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:clamp(16px,2vw,22px);
+  border:1px solid var(--border-dark);
+  border-top:2px solid var(--accent);
+  background:rgba(27,35,45,.55);
+  transition:border-color .2s var(--ease-out), transform .2s var(--ease-out);
+}
+.sell-card .problem{
+  font-family:var(--font-mono);
+  font-size:.6rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--raw-spangle-400);
+}
+.sell-card .problem b{ color:#F87171; font-weight:500; }
+.sell-card h3{
+  font-size:clamp(1.1rem,1.5vw,1.25rem);
+  color:#fff;
+}
+.sell-card p{
+  font-size:.9rem;
+  line-height:1.55;
+  color:var(--raw-spangle-300);
+}
+.sell-card .fix{
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--border-dark);
+  font-size:.88rem;
+  color:#fff;
+}
+.sell-card .fix span{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent-bright);
+  margin-bottom:4px;
+}
+.sell-cta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 20px;
+  margin-top:clamp(22px,3vw,34px);
+  padding-top:18px;
+  border-top:1px solid var(--border-dark);
+}
+.sell-cta p{
+  margin:0;
+  font-family:var(--font-mono);
+  font-size:.66rem;
+  letter-spacing:.05em;
+  color:var(--raw-spangle-400);
+}
+@media (hover:hover) and (pointer:fine){
+  .sell-card:hover{ transform:translateY(-3px); border-color:rgba(232,93,4,.6); }
+}
+
+/* ---------- Tilt 3D de la lámina del hero ---------- */
+.hero-v2-grid{ perspective:1400px; }
+.plate-wrap{ perspective:1200px; }
+.plate{
+  transform-style:preserve-3d;
+  transition:transform .35s var(--ease-out);
+}
+@media (hover:hover) and (pointer:fine){
+  .plate:hover{ transform:rotateY(-3deg) rotateX(1.5deg); }
+}
+@media (prefers-reduced-motion:reduce){
+  .plate-wrap{ perspective:none; }
+  .plate, .plate:hover{ transform:none !important; }
+}
+
+/* ---------- Capas Fe–Zn en perspectiva ---------- */
+.sc-viewer{
+  transform-style:preserve-3d;
+}
+@media (hover:hover) and (pointer:fine){
+  .sc-viewer:hover .layers{ transform:rotateX(18deg) translateZ(0); }
+}
+.layers{
+  transform-style:preserve-3d;
+  transition:transform .4s var(--ease-out);
+}
+@media (prefers-reduced-motion:reduce){
+  .layers, .sc-viewer:hover .layers{ transform:none !important; }
+}
+
+/* Botones sobre la banda oscura */
+.sell .btn-ghost{
+  border-color:rgba(248,250,252,.32);
+  color:var(--fg-on-dark);
+}
+.sell .btn-ghost:hover{
+  background:rgba(248,250,252,.08);
+  border-color:rgba(248,250,252,.65);
+}
+.sell-cta p{ flex:1 1 260px; }
+/* Antes / después generado para la banda de venta */
+.sell-figure{
+  margin:0 0 clamp(18px,2.4vw,28px);
+  border:1px solid var(--border-dark);
+  position:relative;
+  overflow:hidden;
+  background:#0D1218;
+}
+.sell-figure img{
+  display:block;
+  width:100%;
+  height:clamp(210px,30vw,360px);
+  object-fit:cover;
+  object-position:center;
+}
+.sell-figure figcaption{
+  position:absolute;
+  left:12px; right:12px; bottom:8px;
+  font-family:var(--font-mono);
+  font-size:.56rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:rgba(248,250,252,.9);
+  text-shadow:0 1px 3px rgba(0,0,0,.95);
+}
