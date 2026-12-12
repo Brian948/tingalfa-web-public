@@ -223,7 +223,7 @@ body.nav-open .drawer-scrim{ opacity:1; pointer-events:auto; }
   letter-spacing:.06em;
 }
 .drawer a[aria-current="page"]{ color:var(--accent-bright); }
-.drawer .btn{ width:100%; margin-top:20px; }
+.drawer .btn{ width:100%; margin-top:20px; padding:12px 22px; justify-content:center; }
 .drawer-foot{
   margin-top:auto;
   padding-top:20px;
