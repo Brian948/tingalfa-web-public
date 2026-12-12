@@ -139,7 +139,7 @@
 /* ---------- Drawer móvil ---------- */
 @media (max-width:960px){
   .nav{ display:none; }
-  .nav-toggle{ display:block; }
+  .nav-toggle{ display:block; margin-left:auto; }
   .header-cta{ display:inline-flex; min-height:44px; padding:8px 12px; font-size:.66rem; letter-spacing:.06em; }
   .header-inner{ min-height:64px; }
   body .wa{ display:none; }
