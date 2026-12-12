@@ -384,10 +384,7 @@
 .map iframe{
   width:100%;
   height:clamp(280px,34vw,380px);
-  filter:grayscale(1) contrast(1.03);
-  transition:filter .4s var(--ease-out);
 }
-.map:hover iframe{ filter:grayscale(.2) contrast(1); }
 .map-foot{
   display:flex;
   align-items:center;
