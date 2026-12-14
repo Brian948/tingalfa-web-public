@@ -290,9 +290,8 @@ html.has-js .h1-v2 .ln{
 /* ---------- Heroes de páginas internas ---------- */
 .hero-cover{
   position:relative;
+  isolation:isolate;
   display:grid;
-  align-items:end;
-  min-height:clamp(400px,52vw,600px);
   overflow:hidden;
   background:#0D1218;
   color:var(--fg-on-dark);
@@ -310,12 +309,12 @@ html.has-js .h1-v2 .ln{
   position:absolute;
   inset:0;
   z-index:-1;
-  background:linear-gradient(to top, rgba(6,8,11,.95) 0%, rgba(6,8,11,.62) 42%, rgba(6,8,11,.2) 78%);
+  background:linear-gradient(to top, rgba(6,8,11,.94) 0%, rgba(6,8,11,.82) 55%, rgba(6,8,11,.76) 100%);
 }
 .hero-cover .container{
   position:relative;
   z-index:1;
-  padding-block:clamp(40px,6vw,72px) clamp(26px,3.4vw,40px);
+  padding-block:clamp(28px,3.4vw,44px) clamp(26px,3.4vw,40px);
 }
 .hero-cover h1{ margin-top:14px; max-width:20ch; }
 .hero-cover .lead{ max-width:52ch; }
