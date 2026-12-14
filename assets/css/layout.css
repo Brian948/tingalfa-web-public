@@ -87,8 +87,7 @@
   pointer-events:none;
   transition:opacity .18s var(--ease-out), transform .18s var(--ease-out);
 }
-.drop.is-open,
-.has-drop:focus-within .drop{
+.drop.is-open{
   opacity:1;
   transform:none;
   pointer-events:auto;
