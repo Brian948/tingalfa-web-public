@@ -95,7 +95,7 @@
 }
 .drop a{
   display:grid;
-  grid-template-columns:32px 1fr;
+  grid-template-columns:1fr;
   gap:2px 12px;
   align-items:center;
   padding:11px 12px;
@@ -104,12 +104,6 @@
 }
 .drop a::after{ display:none; }
 .drop a:hover{ background:rgba(248,250,252,.06); color:#fff; }
-.drop .num{
-  grid-row:span 2;
-  font-family:var(--font-mono);
-  font-size:.7rem;
-  color:var(--accent-bright);
-}
 .drop .t{ font-size:.82rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
 .drop .d{ font-size:.76rem; color:var(--fg-muted-on-dark); letter-spacing:.02em; text-transform:none; }
 
